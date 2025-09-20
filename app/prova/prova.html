@@ -1,0 +1,16 @@
+<div class="noticia-card" *ngFor="let noticia of noticias">
+  <h2>{{ noticia }}</h2>
+  <p><strong>Autor:</strong> {{ noticia.autor }} | <strong>Data:</strong> {{ noticia.data }}</p>
+  <p>{{ noticia.conteudo }}</p>
+  
+  <button (click)="curtir(noticia)">Curtir ({{ noticia.curtidas }})</button>
+
+  <div class="comentarios">
+    <h4>Comentários:</h4>
+    <ul>
+      <li *ngFor="let comentario of noticia.comentarios">{{ comentario }}</li>
+    </ul>
+    <input type="text" #comentarioInput placeholder="Escreva um comentário">
+    <button (click)="adicionarComentario(noticia, comentarioInput)">Comentar</button>
+  </div>
+</div>
